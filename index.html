@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Option By Text Using Label Text</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: inline-block;
+            width: 180px;
+            font-weight: bold;
+        }
+
+        select {
+            min-width: 250px;
+            padding: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Select Option By Text in List with Label Text</h2>
+
+<div class="field">
+    <label for="countryList">Country</label>
+    <select id="countryList">
+        <option>India</option>
+        <option>United States</option>
+        <option>Japan</option>
+        <option>Germany</option>
+        <option>Australia</option>
+    </select>
+</div>
+
+<div class="field">
+    <label for="departmentList">Department</label>
+    <select id="departmentList">
+        <option>QA</option>
+        <option>Development</option>
+        <option>Support</option>
+        <option>DevOps</option>
+    </select>
+</div>
+
+<div class="field">
+    <label for="priorityList">Priority</label>
+    <select id="priorityList">
+        <option>Critical</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+</div>
+
+<button id="showSelectionBtn">
+    Show Selected Values
+</button>
+
+<div id="result">
+    No selection made.
+</div>
+
+<script>
+    document
+        .getElementById("showSelectionBtn")
+        .addEventListener("click", () => {
+
+            const output = [];
+
+            document.querySelectorAll("select")
+                .forEach(select => {
+
+                    const label =
+                        document.querySelector(
+                            `label[for="${select.id}"]`
+                        ).textContent;
+
+                    const selectedText =
+                        select.options[
+                            select.selectedIndex
+                        ].text;
+
+                    output.push(
+                        `${label}: ${selectedText}`
+                    );
+                });
+
+            document.getElementById("result")
+                .innerHTML = output.join("<br>");
+        });
+</script>
+
+</body>
+</html>
